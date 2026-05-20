@@ -34,36 +34,27 @@ public class AOPLoggingAspects {
         return result;
     }
 
-    @Before("execution(* laba.CommandExecutor.*(..))")
-    public void logBeforeCommandExecutor(JoinPoint joinPoint) {
-        String methodName = joinPoint.getSignature().getName();
-
-        Object[] args = joinPoint.getArgs();
-        Command cmd = (Command) args[0];
-
-        System.out.println("[BEFORE] CommandExecutor." + methodName
-                + cmd.getClass().getSimpleName());
+    @Before("execution(* laba.CommandFactory.*(..))")
+    public void logBeforeCommandFactory(JoinPoint joinPoint) {
+        System.out.println("[BEFORE] CommandFactory." + joinPoint.getSignature().getName());
     }
 
-    @After("execution(* laba.CommandExecutor.*(..))")
-    public void logAfterCommandExecutor(JoinPoint joinPoint) {
-        String methodName = joinPoint.getSignature().getName();
-        System.out.println("[AFTER] CommandExecutor." + methodName);
+    @After("execution(* laba.CommandFactory.*(..))")
+    public void logAfterCommandFactory(JoinPoint joinPoint) {
+        System.out.println("[AFTER] CommandFactory." + joinPoint.getSignature().getName());
     }
 
-    @Around("execution(* laba.CommandExecutor.executeCommand(..))")
-    public Object logAround(ProceedingJoinPoint joinPoint) throws Throwable {
+    @Around("execution(* laba.CommandFactory.*(..))")
+    public Object logAroundCommandFactory(ProceedingJoinPoint joinPoint) throws Throwable {
+        String methodName = joinPoint.getSignature().getName();
+
+        System.out.println("[START] CommandFactory." + methodName);
+
         long start = System.currentTimeMillis();
-
-        Command command = (Command) joinPoint.getArgs()[0];
-        System.out.println("[START] CommandExecutor." + command.getClass().getSimpleName());
-
         Object result = joinPoint.proceed();
-
         long end = System.currentTimeMillis();
 
-        System.out.println("[END] CommandExecutor." + command.getClass().getSimpleName()
-                + " | " + (end - start) + "ms");
+        System.out.println("[END] CommandFactory." + methodName + " | " + (end - start) + "ms");
 
         return result;
     }
