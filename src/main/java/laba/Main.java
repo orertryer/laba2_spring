@@ -13,14 +13,12 @@ public class Main {
         CommandExecutor executor = context.getBean(CommandExecutor.class);
 
         Scanner userInput = new Scanner(System.in);
-        Scanner userSwitch = new Scanner(System.in);
-        Scanner index = new Scanner(System.in);
 
         int n = 0;
 
         while (n != 1) {
             printInfo();
-            String userChoice = userSwitch.nextLine();
+            String userChoice = userInput.nextLine();
             switch (userChoice) {
                 case "1":
                     System.out.println("Enter file name: ");
@@ -37,7 +35,7 @@ public class Main {
 
                     break;
                 case "2":
-                    if (!commandFactory.hasDocuments()) {
+                    if (commandFactory.hasDocuments()) {
                         System.out.println("No documents!");
                         break;
                     }
@@ -45,28 +43,31 @@ public class Main {
                     commandFactory.printAllDocuments();
 
                     int removeChoice = userInput.nextInt();
-                    executor.executeCommand(commandFactory.removeCommand(removeChoice - 1));
+                    userInput.nextLine();
 
+                    executor.executeCommand(commandFactory.removeCommand(removeChoice - 1));
                     break;
                 case "3":
-                    if (!commandFactory.hasDocuments()) {
+                    if (commandFactory.hasDocuments()) {
                         System.out.println("No documents!");
                         break;
                     }
+
                     executor.executeCommand(commandFactory.deleteAllCommand());
                     break;
                 case "4":
                     commandFactory.printAllDocuments();
                     break;
                 case "5":
-                    if (!commandFactory.hasDocuments()) {
+                    if (commandFactory.hasDocuments()) {
                         System.out.println("No documents!");
                         break;
                     }
                     System.out.println("Select a document to edit: ");
                     commandFactory.printAllDocuments();
 
-                    int updateChoice = index.nextInt();
+                    int updateChoice = userInput.nextInt();
+                    userInput.nextLine();
 
                     System.out.println("Enter a new file name: ");
                     String titleNew = userInput.nextLine();
@@ -80,6 +81,20 @@ public class Main {
                     executor.executeCommand(commandFactory.updateCommand(updateChoice - 1,
                             titleNew, contentNew, authorNew, formatNew));
                     break;
+                case "6":
+                    if (commandFactory.hasDocuments()) {
+                        System.out.println("No documents!");
+                        break;
+                    }
+                    commandFactory.printAllDocuments();
+
+                    System.out.println("Select document number to undo: ");
+
+                    int undoIndex = userInput.nextInt();
+                    userInput.nextLine();
+
+                    executor.executeCommand(commandFactory.undoCommand(undoIndex - 1));
+                    break;
                 case "0":
                     n = 1;
                     break;
@@ -91,18 +106,18 @@ public class Main {
         }
 
         userInput.close();
-        userSwitch.close();
-        index.close();
         context.close();
     }
 
     public static void printInfo() {
-        String info = "1 - Add a document to the factory\n" +
-                "2 - Delete a document from the factory\n" +
-                "3 - Delete all documents from the factory\n" +
-                "4 - Print all links in the factory\n" +
-                "5 - Edit the document\n" +
-                "0 - Terminate the program";
+        String info = """
+                1 - Add a document to the factory
+                2 - Delete a document from the factory
+                3 - Delete all documents from the factory
+                4 - Print all links in the factory
+                5 - Edit the document
+                6 - Undo last update
+                0 - Terminate the program""";
         System.out.println(info);
     }
 }

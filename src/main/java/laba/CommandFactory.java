@@ -35,10 +35,14 @@ public class CommandFactory {
     }
 
     public boolean hasDocuments() {
-        return factory.getSize() > 0;
+        return factory.getSize() <= 0;
     }
 
     public void printAllDocuments() {
         factory.printAllLinks();
+    }
+
+    public UndoCommand undoCommand(int index) {
+        return new UndoCommand(factory, index);
     }
 }

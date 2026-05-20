@@ -16,7 +16,6 @@ public class DocFactory {
     private final Map<Integer, List<DocSave>> saves = new HashMap<>();
 
     public void addDocument(Document doc) {
-        DocSave docSaved = doc.save();
         links.add(doc);
         documentAdded(doc);
 
@@ -122,5 +121,25 @@ public class DocFactory {
             List<DocSave> docSaves = saves.get(number);
             docSaves.add(save);
         }
+    }
+
+    public void restoreFromSave(int index, DocSave save) {
+        if (index >= 0 && index < links.size()) {
+            Document restored = save.toDocument(); // нужно добавить метод toDocument()
+            links.set(index, restored);
+            documentUpdated(links.get(index), restored);
+        }
+    }
+
+
+    public boolean undo(int index) {
+        if (saves.containsKey(index) && saves.get(index).size() >= 2) {
+            List<DocSave> docSaves = saves.get(index);
+            docSaves.removeLast(); // удаляем текущее
+            DocSave previous = docSaves.getLast();
+            restoreFromSave(index, previous);
+            return true;
+        }
+        return false;
     }
 }
