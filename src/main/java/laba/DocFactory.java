@@ -1,5 +1,6 @@
 package laba;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -87,10 +88,6 @@ public class DocFactory {
         return null;
     }
 
-    public void addObserver(DocObserver observer) {
-        observers.add(observer);
-    }
-
     private void documentAdded(Document document) {
         for (DocObserver observer : observers) {
             observer.documentAdded(document);
@@ -141,5 +138,10 @@ public class DocFactory {
             return true;
         }
         return false;
+    }
+
+    @Autowired
+    public void setObservers(List<DocObserver> observers) {
+        this.observers.addAll(observers);
     }
 }

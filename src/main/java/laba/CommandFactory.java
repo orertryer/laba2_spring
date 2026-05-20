@@ -12,7 +12,7 @@ public class CommandFactory {
     }
 
     public AddDocumentCommand addCommand(String title, String content,
-                                         String author, String format) {
+                                                String author, String format) {
         DocBuilder newBuilder = new DocBuilder().setTitle(title)
                 .setContent(content).setAuthor(author).setFormat(format);
         return new AddDocumentCommand(factory, newBuilder);

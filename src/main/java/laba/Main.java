@@ -10,7 +10,6 @@ public class Main {
         AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AppCfg.class);
 
         CommandFactory commandFactory = context.getBean(CommandFactory.class);
-        CommandExecutor executor = context.getBean(CommandExecutor.class);
 
         Scanner userInput = new Scanner(System.in);
 
@@ -30,8 +29,8 @@ public class Main {
                     System.out.println("Enter document format: ");
                     String format = userInput.nextLine();
 
-                    executor.executeCommand(commandFactory.addCommand(title, content,
-                            author, format));
+                    commandFactory.addCommand(title, content,
+                            author, format).execute();
 
                     break;
                 case "2":
@@ -45,7 +44,7 @@ public class Main {
                     int removeChoice = userInput.nextInt();
                     userInput.nextLine();
 
-                    executor.executeCommand(commandFactory.removeCommand(removeChoice - 1));
+                   commandFactory.removeCommand(removeChoice - 1).execute();
                     break;
                 case "3":
                     if (commandFactory.hasDocuments()) {
@@ -53,7 +52,7 @@ public class Main {
                         break;
                     }
 
-                    executor.executeCommand(commandFactory.deleteAllCommand());
+                    commandFactory.deleteAllCommand().execute();
                     break;
                 case "4":
                     commandFactory.printAllDocuments();
@@ -78,8 +77,8 @@ public class Main {
                     System.out.println("Enter document format: ");
                     String formatNew = userInput.nextLine();
 
-                    executor.executeCommand(commandFactory.updateCommand(updateChoice - 1,
-                            titleNew, contentNew, authorNew, formatNew));
+                    commandFactory.updateCommand(updateChoice - 1,
+                            titleNew, contentNew, authorNew, formatNew).execute();
                     break;
                 case "6":
                     if (commandFactory.hasDocuments()) {
@@ -93,7 +92,7 @@ public class Main {
                     int undoIndex = userInput.nextInt();
                     userInput.nextLine();
 
-                    executor.executeCommand(commandFactory.undoCommand(undoIndex - 1));
+                    commandFactory.undoCommand(undoIndex - 1).execute();
                     break;
                 case "0":
                     n = 1;
