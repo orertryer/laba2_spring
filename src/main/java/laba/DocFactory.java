@@ -122,7 +122,7 @@ public class DocFactory {
 
     public void restoreFromSave(int index, DocSave save) {
         if (index >= 0 && index < links.size()) {
-            Document restored = save.toDocument(); // нужно добавить метод toDocument()
+            Document restored = save.toDocument();
             links.set(index, restored);
             documentUpdated(links.get(index), restored);
         }
@@ -132,7 +132,7 @@ public class DocFactory {
     public boolean undo(int index) {
         if (saves.containsKey(index) && saves.get(index).size() >= 2) {
             List<DocSave> docSaves = saves.get(index);
-            docSaves.removeLast(); // удаляем текущее
+            docSaves.removeLast();
             DocSave previous = docSaves.getLast();
             restoreFromSave(index, previous);
             return true;

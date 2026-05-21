@@ -5,10 +5,6 @@ public class AddDocumentCommand implements Command{
 
     private final DocBuilder builder;
 
-    private Document document;
-
-    private int addIndex;
-
     public AddDocumentCommand(DocFactory factory, DocBuilder builder) {
         this.factory = factory;
         this.builder = builder;
@@ -16,8 +12,7 @@ public class AddDocumentCommand implements Command{
 
     @Override
     public void execute() {
-        document = builder.build();
+        Document document = builder.build();
         factory.addDocument(document);
-        addIndex = factory.getSize() - 1;
     }
 }
